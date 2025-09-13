@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaHub - Complete Movie Streaming Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="./style/main.css">
+</head>
+<body>
+    <!-- ================================= 
+         HEADER & NAVIGATION
+    ================================= -->
+    <header class="header" id="header">
+        <nav class="nav">
+            <div class="logo" onclick="scrollToTop()">🎬 CinemaHub</div>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#movies">Movies</a>
+                <a href="#genres">Genres</a>
+                <a href="#trending">Trending</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Search movies, genres..." id="searchInput" autocomplete="off">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ================================= 
+         HERO SECTION
+    ================================= -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to CinemaHub</h1>
+            <p>Discover the latest blockbusters, timeless classics, and hidden gems in stunning 4K quality</p>
+            <div class="cta-buttons">
+                <a href="#movies" class="cta-button">
+                    🎬 Explore Movies
+                </a>
+                <a href="#trending" class="cta-button secondary">
+                    🔥 Trending Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================= 
+         MOVIES SECTION
+    ================================= -->
+    <section class="movies-section" id="movies">
+        <h2 class="section-title">Featured Movies</h2>
+        <p class="section-subtitle">Discover our handpicked collection of premium entertainment</p>
+        
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="filter-tab active" onclick="filterMovies('all', event)">All Movies</button>
+            <button class="filter-tab" onclick="filterMovies('action', event)">Action</button>
+            <button class="filter-tab" onclick="filterMovies('sci-fi', event)">Sci-Fi</button>
+            <button class="filter-tab" onclick="filterMovies('fantasy', event)">Fantasy</button>
+            <button class="filter-tab" onclick="filterMovies('romance', event)">Romance</button>
+            <button class="filter-tab" onclick="filterMovies('thriller', event)">Thriller</button>
+        </div>
+
+        <!-- Movies Grid -->
+        <div class="movies-grid" id="moviesGrid">
+            <!-- Movies will be populated by JavaScript -->
+        </div>
+
+        <!-- Load More Section -->
+        <div class="text-center mb-3">
+            <button class="cta-button" id="loadMoreBtn" onclick="loadMoreMovies()">
+                📽️ Load More Movies
+            </button>
+        </div>
+    </section>
+
+    <!-- ================================= 
+         STATISTICS SECTION
+    ================================= -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3 data-count="15000">0+</h3>
+                <p>Movies Available</p>
+            </div>
+            <div class="stat-item">
+                <h3 data-count="120">0M+</h3>
+                <p>Happy Viewers</p>
+            </div>
+            <div class="stat-item">
+                <h3 data-count="4.9">0★</h3>
+                <p>Average Rating</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>4K Streaming</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================= 
+         FOOTER
+    ================================= -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🎬 CinemaHub</h3>
+                <p>Your ultimate destination for premium movie streaming. Experience cinema like never before with our vast collection of movies in stunning 4K quality.</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/share/1J18owDVkp/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/thann_dy?igsh=cHQwZTVnM2k4MnFr&utm_source=qr" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://t.me/Dy12C" target="_blank"><i class="fab fa-telegram"></i></a>
+                    <a href="https://www.tiktok.com/@boydy196" target="_blank"><i class="fab fa-tiktok"></i></a>
+
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#movies">Browse Movies</a>
+                <a href="#genres">Genres</a>
+                <a href="#trending">Trending</a>
+                <a href="#new-releases">New Releases</a>
+                <a href="#top-rated">Top Rated</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Support</h3>
+                <a href="#help">Help Center</a>
+                <a href="#contact">Contact Us</a>
+                <a href="#faq">FAQ</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#privacy">Privacy Policy</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Account</h3>
+                <a href="#login">Sign In</a>
+                <a href="#register">Create Account</a>
+                <a href="#watchlist">My Watchlist</a>
+                <a href="#settings">Settings</a>
+                <a href="#billing">Billing</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 CinemaHub. All rights reserved. | Your ultimate movie streaming destination</p>
+        </div>
+    </footer>
+
+    <!-- ================================= 
+         MOVIE MODAL
+    ================================= -->
+    <div id="movieModal" class="modal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close" onclick="closeModal()" aria-label="Close modal">&times;</button>
+            
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Movie Title</h2>
+            </div>
+
+            <!-- Video Tabs -->
+            <div class="video-tabs" role="tablist">
+                <button class="video-tab active" onclick="switchVideo('trailer', event)" role="tab" aria-selected="true">
+                    🎬 Trailer
+                </button>
+                <button class="video-tab" onclick="switchVideo('full', event)" role="tab" aria-selected="false">
+                    🎥 Full Movie
+                </button>
+            </div>
+            
+            <!-- Video Container -->
+            <div class="video-container" id="videoContainer">
+                <div class="video-placeholder">
+                    <div class="loading-spinner"></div>
+                    <p>Loading video...</p>
+                </div>
+            </div>
+
+            <!-- Movie Details Grid -->
+            <div class="movie-details">
+                <div class="detail-item">
+                    <span class="detail-label">Genre</span>
+                    <span class="detail-value" id="modalGenre">Action</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Rating</span>
+                    <span class="detail-value" id="modalRating">4.5 ★★★★☆</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Duration</span>
+                    <span class="detail-value" id="modalDuration">2h 30min</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Year</span>
+                    <span class="detail-value" id="modalYear">2024</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Language</span>
+                    <span class="detail-value" id="modalLanguage">English</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Quality</span>
+                    <span class="detail-value" id="modalQuality">4K Ultra HD</span>
+                </div>
+            </div>
+
+            <!-- Movie Description -->
+            <div class="modal-description" id="modalDescription">
+                Movie description will appear here...
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-button" onclick="playVideo()">
+                    ▶️ Play Video
+                </button>
+                <button class="action-button secondary" onclick="downloadVideo()">
+                    ⬇️ Download
+                </button>
+                <button class="action-button secondary" onclick="addToWatchlist()" id="watchlistBtn">
+                    ❤️ Watchlist
+                </button>
+                <button class="action-button secondary" onclick="shareMovie()">
+                    📤 Share
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="./js/main.js"></script>
+</body>
+</html>
